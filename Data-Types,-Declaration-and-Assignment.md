@@ -45,7 +45,7 @@ In the example above, a record named `john` is created with two properties, `nam
         age: int = 32; // If you set a value for a property in a class definition, the value will become the default value for the property in that class.
     };
 
-    // Declaring an collection of type Person:
+    // Declaring a collection of type Person:
     john: Person;
     john.name = "John".
 
