@@ -19,7 +19,7 @@ If you omit the type and value of an assignment, the data will be declared as un
 
 ## Doll Data Types
 
-Doll has 2 principal data type: `collection` and `function`.
+Doll has two principal data type: `collection` and `function`.
 
 ### Collection
 
