@@ -27,7 +27,7 @@ A collection resembles the `struct` used in C/C++, which means it is a collectio
 
 To access a property of a collection, you use the name of the collection followed by a period (`.`) followed by the name of the property (`collection.property`).
 
-*Record: Collection as a Value*
+***Record: Collection as a Value***
 
     // Record Assignment.
     john := {
@@ -37,3 +37,7 @@ To access a property of a collection, you use the name of the collection followe
 
 In the example above, a record named `john` is created with two properties, `name` and `age`. To access the age of `john`, you do `john.age`, and to change it, you do `john.age = 33`.
 
+***Class: Collection as a Type***
+
+    // Class Definition.
+    Person: {
