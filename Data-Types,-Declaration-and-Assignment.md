@@ -23,5 +23,17 @@ Doll has 2 principal data type: `collection` and `function`.
 
 ### Collection
 
-A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}`. A collection can be a data type or a value. If it is used as a data type, the name of the assignment will become a data type itself. In this case we call it a *class*. If used as value, it will become a structured data, or a unnamed class.
+A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}`. A collection can be a data type or a value. If it is used as a data type, the name of the assignment will become a data type itself. In this case we call it a *class*. If used as value, it will become a structured data, or a unnamed class. You can call it a *record*. Every data inside a collection is called a *property* of that collection.
+
+To access a property of a collection, you use the name of the collection followed by a period (`.`) followed by the name of the property (`collection.property`).
+
+*Record; Collection as a Value*
+
+    // Record Assignment.
+    john := {
+        name: string = "John"; // This is a property named "name".
+        age: int = 32; // This is another property.
+    };
+
+In the example above, is created a record named `john` with two properties, `name` and `age`. To access the age of `john`, you do `john.age`, and to change it, you do `john.age = 33`.
 
