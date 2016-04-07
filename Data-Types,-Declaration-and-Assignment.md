@@ -23,7 +23,7 @@ Doll has two principal data type: `collection` and `function`.
 
 ### Collection
 
-A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}` is a collection.. A collection can be a data type or a value. If it is used as a data type, the name of the assignment will become a data type itself. In this case we call it a **class**. If used as value, it will become a structured data, or a unnamed class. You can call it a **record**. Every data inside a collection is called a **property** of that collection.
+A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}` is a collection. A collection can be a data type or a value. If it's used as a data type, the name of the assignment will become a data type itself. In this case we call it a **class**. If used as value, it will become a structured data, or a unnamed class. You can call it a **record**. Every data inside a collection is called a **property** of that collection.
 
 To access a property of a collection, you use the name of the collection followed by a period (`.`) followed by the name of the property (`collection.property`).
 
@@ -53,6 +53,25 @@ In this instance `john` will represent a **record** of the class `Person`. You c
 
 ### Function
 
+Functions works almost as a Data Type, with the exception that it cannot be a property of class because in memory it is not expressed as data.
+
 The syntax to create a function in Doll is as follow:
 
-///////////    name : (arguments) return_type { function_body };
+    name := (arguments) -> return_type statement;
+
+`arguments` and the `return_type` are optional.
+
+As the functions are assigned as the other values, it can have a type. Consider the follow:
+
+    power2 := (n: int) -> int n * n;
+
+The type for this function is `(int) -> int`, which, in this case, means "a function that receives an integer and returns an integer. So, this assignment would be rewrite as:
+
+    power2: (int) -> int = (n: int) -> n * n;
+
+This don't seen to have much of advantage here, but, if you want to pass a function as a callback to another function, this syntax makes more sense:
+
+    power4 := (n: int, power2Callback: (int) -> int) int -> power2Callback(n) * power2Callback(n);
+
+
+
