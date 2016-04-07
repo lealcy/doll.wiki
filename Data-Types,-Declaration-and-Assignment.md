@@ -73,5 +73,6 @@ This don't seen to have much of advantage here, but, if you want to pass a funct
 
     power4 := (n: int, power2Callback: (int) -> int) int -> power2Callback(n) * power2Callback(n);
 
-
+    // Calling power4() passing power2() as a callback:
+    power4(2, power2);
 
