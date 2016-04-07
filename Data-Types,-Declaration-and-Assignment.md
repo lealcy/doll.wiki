@@ -51,3 +51,8 @@ In the example above, a record named `john` is created with two properties, `nam
 
 In this instance `john` will represent a **record** of the class `Person`. You can have multiple records of the same class. Each one will have the same properties of the class but with its own values.
 
+### Function
+
+The syntax to create a function in Doll is as follow:
+
+///////////    name : (arguments) return_type { function_body };
