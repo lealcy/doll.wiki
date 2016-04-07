@@ -29,7 +29,7 @@ To access a property of a collection, you use the name of the collection followe
 
 ***Record: Collection as a Value***
 
-    // Record Assignment.
+    // Record Assignment:
     john := {
         name: string = "John"; // This is a property named "name".
         age: int = 32; // This is another property.
@@ -39,5 +39,15 @@ In the example above, a record named `john` is created with two properties, `nam
 
 ***Class: Collection as a Type***
 
-    // Class Definition.
+    // Class Definition:
     Person: {
+        name: string; // Name is property of the class Person.
+        age: int = 32; // If you set a value for a property in a class definition, the value will become the default value for the property in that class.
+    };
+
+    // Declaring an collection of type Person:
+    john: Person;
+    john.name = "John".
+
+In this instance `john` will represent a **record** of the class `Person`. You can have multiple records of the same class. Each one will have the same properties of the class but with its own values.
+
