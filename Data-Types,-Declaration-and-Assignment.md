@@ -76,10 +76,32 @@ This don't seen to have much of advantage here, but, if you want to pass a funct
     // Calling power4() passing power2() as a callback:
     power4(2, power2);
 
-*** Assessing Functions ***
+The argument type and the return type can be omitted to create generic functions:
+
+    // Sum everything that can be summed:
+    sum := (a, b) a + b;
+
+The type to generic arguments will be inferred at compiler time.
+
+***Assessing Functions***
 
 Assessing Functions are functions that can be tied to a data type to provide functionality to it, much like methods in a class. As Doll don't have proper classes, assessing functions allow you to specialize algorithms to operate on collections of certain types or domains. For example, an assessing function to check if a `Person` is above eighteen years old would look like this:
 
     aboveLegalAge := (Person p) -> bool p.age >= 18;
 
+It looks like a normal function definition, but in Doll, a function which receives a class data type as its first parameter, can be called using the bellow syntax:
 
+    john: Person = { name = "John"; age = 32; };
+    john.aboveLegalAge();
+
+Of course, you can use it the normal way:
+
+    aboveLegalAge(john);
+
+It's up to you.
+
+Assessing function can be made generic as well. The assessing function above could be expressed as:
+
+    aboveLegalAge := (t) -> bool t.age >= 18;
+
+And it will work everywhere it applies (classes or records that have an `age` property).
