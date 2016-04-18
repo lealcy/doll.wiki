@@ -40,7 +40,7 @@ In the example above, a record named `john` is created with two properties, `nam
 ***Class: Collection as a Data Type***
 
     // Class Definition:
-    Person: {
+    Person {
         name: string; // Name is property of the class Person.
         age: int = 32; // If you set a value for a property in a class definition, the value will become the default value for the property in that class.
     };
@@ -71,8 +71,15 @@ The type for this function is `(int) -> int`, which, in this case, means "a func
 
 This don't seen to have much of advantage here, but, if you want to pass a function as a callback to another function, this syntax makes more sense:
 
-    power4 := (n: int, power2Callback: (int) -> int) int -> power2Callback(n) * power2Callback(n);
+    power4 := (n: int, power2Callback: (int) -> int) -> int power2Callback(n) * power2Callback(n);
 
     // Calling power4() passing power2() as a callback:
     power4(2, power2);
+
+*** Assessing Functions ***
+
+Assessing Functions are functions that can be tied to a data type to provide functionality to it, much like methods in a class. As Doll don't have proper classes, assessing functions allow you to specialize algorithms to operate on collections of certain types or domains. For example, an assessing function to check if a `Person` is above eighteen years old would look like this:
+
+    aboveLegalAge := (Person p) -> bool p.age >= 18;
+
 
