@@ -23,7 +23,7 @@ Doll has two principal data type: `collection` and `function`.
 
 ### Collection
 
-A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}` is a collection. A collection can be a data type or a value. If it's used as a data type, the name of the assignment will become a data type itself. In this case we call it a **class**. If used as value, it will become a structured data, or a unnamed class. You can call it a **record**. Every data inside a collection is called a **property** of that collection.
+A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}` are a collection. A collection can be a data type or a value. If it's used as a data type, the name of the assignment will become a data type itself. In this case we call it a **class**. If used as value, it will become a structured data, or a unnamed class. You can call it a **record**. Every data inside a collection is called a **property** of that collection.
 
 To access a property of a collection, you use the name of the collection followed by a period (`.`) followed by the name of the property (`collection.property`).
 
@@ -87,12 +87,12 @@ The type to generic arguments will be inferred at compiler time.
 
 Assessing Functions are functions that can be tied to a data type to provide functionality to it, much like methods in a class. As Doll don't have proper classes, assessing functions allow you to specialize algorithms to operate on collections of certain types or domains. For example, an assessing function to check if a `Person` is above eighteen years old would look like this:
 
-    aboveLegalAge := (Person p) -> bool p.age >= 18;
+    aboveLegalAge := (p: Person) -> bool p.age >= 18;
 
 It looks like a normal function definition, but in Doll, a function which receives a class data type as its first parameter, can be called using the bellow syntax:
 
-    john: Person = { name = "John"; age = 32; };
-    john.aboveLegalAge();
+    john: Person = { "John"; 32; };
+    john.aboveLegalAge;
 
 Of course, you can use it the normal way:
 
@@ -105,3 +105,20 @@ Assessing function can be made generic as well. The assessing function above cou
     aboveLegalAge := (t) -> bool t.age >= 18;
 
 And it will work everywhere it applies (classes or records that have an `age` property).
+
+### Protecting Properties
+
+You can use assessing functions to protect properties of a class. To do so, just create a assessing function with the same name of the class property you want to protect. The assessing function will work like a getter/setter function for that property.
+
+    age:= (p: Person, value: int) p.age = value if value;
+    john.age = -10; // Will not change the `age` property on `john`.
+
+This overwrite of properties will not work inside assessing functions for that class. The properties will be naked to it. If you want to access the the getter/setter of a property inside this assessing function you need to use the normal function syntax:
+
+    name := (p: Person) p.name;
+    age := (p: Person, value) if p.name != "Benjamin Burton" { p.age = value if value; else: p.age = value; };
+
+The `p.name` inside the `age` assessing function will be the true property of `Person`instead of the `name` assessing function, because assessing function always see the naked values of a class. To force the `age` assessing function to use the assessing form of the `name`, the function should be rewrite as follow:
+
+    age := (p: Person, value) if name(p) != "Benjamin Burton" { p.age = value if value; else: p.age = value; };
+
