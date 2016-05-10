@@ -81,6 +81,19 @@ A vector is a type of list where the dimension can be omitted, but there is no w
 
 A vector only grows and never reduce. If you request the value of a index never used before, a new index will be declared.
 
+### Dictionary
+
+A dictionary is like a vector but using a different data type than int as it index. To declare a dictionary, just pass the index type inside the brackets:
+
+    dictionary: int[string];
+
+Usage:
+
+    ages: int[Person];
+    ages[john] = john.age;
+    ages[peter] = 25;
+    ages[rachel] = ages[peter];
+
 ### Function
 
 Functions works almost as a Data Type, with the exception that it cannot be a property of class because in memory it is not expressed as data.
