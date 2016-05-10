@@ -8,7 +8,7 @@ All declarations in Doll are made using the syntax below:
 
     name: type value;
 
-The `type` or `value` are optional. When a type is omitted, Doll will use the value of the first assigned value it receives. So, if you do `age: 32;`, `age` will become of type `int`. If the `value` is omitted, the variable will become of undefined value until some assignment is made to it.
+The `type` or `value` are optional. When a type is omitted, Doll will use the value of the first assigned value it receives. So, if you do `age: 32;`, `age` will become of type `int`. If the `value` is omitted, the variable will be initialized with the default value for that data type.
 
 After declarations, you can assign value to the variable using the syntax `name = value`, as below:
 
@@ -52,8 +52,6 @@ In the example above, a record named `john` is created with two properties, `nam
 
 In the code above, the record `john`, `peter` and `rachel` will be copies of the record `Person`. You can have multiple copies of the same record. Each of them will have the same properties of the record but with its own values.
 
-Note that
-
 ### List
 
 A list holds a series of values of the same type in a contiguous portion of the memory. It is defined by a fixed dimension. The syntax to declare a list is as follow:
@@ -64,10 +62,24 @@ Both type and value are optional, but the `dimension` is mandatory. So, if you w
 
     list: int[10] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
     list: int[10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
-    list: int[10]; // The value of the list is undefined.
+    list: int[10]; // The value of the list will be zero.
     list: [10]; // The type will be defined by the first assignment to the list.
     list: [10] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
     list: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+
+To change a value in a list, you do:
+
+    list[index] = value;
+
+### Vector
+
+A vector is a type of list where the dimension can be omitted, but there is no warranty that it will occupy a fixed position in the memory or it will be contiguous. You can declare a vector just as a list, but omitting the dimension:
+
+    vector: int[];
+    vector: [];
+    vector: [] 1; // A vector of name vector, and the first indexed value 1.
+
+A vector only grows and never reduce. If you request the value of a index never used before, a new index will be declared.
 
 ### Function
 
