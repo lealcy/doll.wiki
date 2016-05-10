@@ -4,52 +4,49 @@ Doll supports other languages common data types, like `int` and `bool`. Beside t
 
 ## Declaration and Assignment
 
-All assignments in Doll are made using the syntax below:
+All declarations in Doll are made using the syntax below:
 
-    name: type = value;
+    name: type value;
 
-The `type` and `value` are optional. When a type is omitted, Doll will use the value of the first assigned value it receives. So, if you do `age := 32;`, `age` will become of type `int`.
+The `type` or `value` are optional. When a type is omitted, Doll will use the value of the first assigned value it receives. So, if you do `age: 32;`, `age` will become of type `int`. If the `value` is omitted, the variable will become of undefined value until some assignment is made to it.
 
-The `value` can be omitted. In this case, the assignment will be considered an declaration. Declarations only declares the existence of the data to the program, but no memory is reserved and the value os the data is undefined, which means, it can be anything. The syntax for declaration is `name: type;`, as in `age: int;`. After that you can assign a value to the data usign `name = value`, in the example, `age = 32`.
+After declarations, you can assign value to the variable using the syntax `name = value`, as below:
 
-If you omit the type and value of an assignment, the data will be declared as undefined until it receives some assignment of a known value:
-
-    age; // Unknown type with undefined value.
-    age = 32; // age now becomes an integer of value 32.
+    name = value;
 
 ## Doll Data Types
 
-Doll has two principal data type: `collection` and `function`.
+### List
 
-### Collection
+A **list** resembles the `struct` used in C/C++, which means it is a list of different data that behave as an unit. In Doll, list is represented by one or more declarations and/or assignments surrounded by the braces `{` and `}`. A list can be used as a data type. In this case, all assignments will become the default values for the list. Every data inside a list is called a **property** of that list.
 
-A collection resembles the `struct` used in C/C++, which means it is a collection of different data that behave as an unit. In Doll any list of assignments surrounded by the braces `{` and `}` are a collection. A collection can be a data type or a value. If it's used as a data type, the name of the assignment will become a data type itself. In this case we call it a **class**. If used as value, it will become a structured data, or a unnamed class. You can call it a **record**. Every data inside a collection is called a **property** of that collection.
+To access a property of a list, you use the name of the collection followed by a period (`.`) followed by the name of the property (`list.property`).
 
-To access a property of a collection, you use the name of the collection followed by a period (`.`) followed by the name of the property (`collection.property`).
+***List as a Value***
 
-***Record: Collection as a Value***
+A list can be use as a value. In this case it'll behave as a unnamed struct, like in C/C++.
 
-    // Record Assignment:
-    john := {
-        name: string = "John"; // This is a property named "name".
-        age: int = 32; // This is another property.
+    // List assignment:
+    john : {
+        name: string "John"; // This is a property named "name".
+        age: int 32; // This is another property.
     };
 
-In the example above, a record named `john` is created with two properties, `name` and `age`. To access the age of `john`, you do `john.age`, and to change it, you do `john.age = 33`.
+In the example above, a list named `john` is created with two properties, `name` and `age`. To access the age of `john`, you do `john.age`, and to change it, you do `john.age = 33`.
 
-***Class: Collection as a Data Type***
+***List as a Data Type***
 
-    // Class Definition:
-    Person {
-        name: string; // Name is property of the class Person.
-        age: int = 32; // If you set a value for a property in a class definition, the value will become the default value for the property in that class.
+    // List declaration:
+    Person: {
+        name: string; // Name is property of the list Person.
+        age: int 32; // If you set a value for a property in a list definition, the value will become the default value for the property in that List.
     };
 
-    // Declaring a collection of type Person:
-    john: Person;
+    // Declaring a list of type Person:
+    john: new Person;
     john.name = "John".
 
-In this instance `john` will represent a **record** of the class `Person`. You can have multiple records of the same class. Each one will have the same properties of the class but with its own values.
+In the code above, the list `john` will be a copy of the list `Person`. You can have multiple copies of the same list. Each of them will have the same properties of the list but with its own values.
 
 ### Function
 
