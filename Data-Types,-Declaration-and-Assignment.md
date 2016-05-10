@@ -47,11 +47,10 @@ In the example above, a list named `john` is created with two properties, `name`
     john.name = "John".
 
     // Alternative ways to declare a new list value:
-    peter: new Person { "Peter" };
-    rachel: new Person { age: 25, name: "Rachel" };
+    peter: new Person "Peter"; // This is possible because in the memory, "Peter" is the same as { "Peter" }
+    rachel: new Person { age: 25, name: "Rachel" }; // Doll will try to match property names when assigning one List to another.
 
-
-In the code above, the list `john` will be a copy of the list `Person`. You can have multiple copies of the same list. Each of them will have the same properties of the list but with its own values.
+In the code above, the list `john`, `peter` and `rachel` will be copies of the list `Person`. You can have multiple copies of the same list. Each of them will have the same properties of the list but with its own values.
 
 ### Function
 
