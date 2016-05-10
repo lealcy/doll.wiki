@@ -16,41 +16,58 @@ After declarations, you can assign value to the variable using the syntax `name 
 
 ## Doll Data Types
 
+### Record
+
+A **record** resembles the `struct` used in C/C++, which means it is a record of different data that behave as an unit. In Doll, record is represented by one or more declarations and/or assignments surrounded by the braces `{` and `}`. A record can be used as a data type. In this case, all assignments will become the default values for the record. Every data inside a record is called a **property** of that record.
+
+To access a property of a record, you use the name of the collection followed by a period (`.`) followed by the name of the property (`record.property`).
+
+***Record as a Value***
+
+A record can be use as a value. In this case it'll behave as a unnamed struct, like in C/C++.
+
+    // Record assignment:
+    john: {
+        name: string "John", // This is a property named "name".
+        age: int 32, // This is another property.
+    };
+
+In the example above, a record named `john` is created with two properties, `name` and `age`. To access the age of `john`, you do `john.age`, and to change it, you do `john.age = 33`.
+
+***Record as a Data Type***
+
+    // Record declaration:
+    Person: {
+        name: string, // Name is property of the record Person.
+        age: int 32, // If you set a value for a property in a record definition, the value will become the default value for the property in that Record.
+    };
+
+    // Declaring a record of type Person:
+    john: new Person;
+    john.name = "John";
+
+    // Alternative ways to declare a new record value:
+    peter: new Person "Peter"; // This is possible because in the memory, "Peter" is the same as { "Peter" }
+    rachel: new Person { age: 25, name: "Rachel" }; // Doll will try to match property names when assigning one Record to another.
+
+In the code above, the record `john`, `peter` and `rachel` will be copies of the record `Person`. You can have multiple copies of the same record. Each of them will have the same properties of the record but with its own values.
+
+Note that
+
 ### List
 
-A **list** resembles the `struct` used in C/C++, which means it is a list of different data that behave as an unit. In Doll, list is represented by one or more declarations and/or assignments surrounded by the braces `{` and `}`. A list can be used as a data type. In this case, all assignments will become the default values for the list. Every data inside a list is called a **property** of that list.
+A list holds a series of values of the same type in a contiguous portion of the memory. It is defined by a fixed dimension. The syntax to declare a list is as follow:
 
-To access a property of a list, you use the name of the collection followed by a period (`.`) followed by the name of the property (`list.property`).
+    list: type[dimension] value;
 
-***List as a Value***
+Both type and value are optional, but the `dimension` is mandatory. So, if you want to declare a list to hold ten integer, you can do it in various ways:
 
-A list can be use as a value. In this case it'll behave as a unnamed struct, like in C/C++.
-
-    // List assignment:
-    john : {
-        name: string "John"; // This is a property named "name".
-        age: int 32; // This is another property.
-    };
-
-In the example above, a list named `john` is created with two properties, `name` and `age`. To access the age of `john`, you do `john.age`, and to change it, you do `john.age = 33`.
-
-***List as a Data Type***
-
-    // List declaration:
-    Person: {
-        name: string; // Name is property of the list Person.
-        age: int 32; // If you set a value for a property in a list definition, the value will become the default value for the property in that List.
-    };
-
-    // Declaring a list of type Person:
-    john: new Person;
-    john.name = "John".
-
-    // Alternative ways to declare a new list value:
-    peter: new Person "Peter"; // This is possible because in the memory, "Peter" is the same as { "Peter" }
-    rachel: new Person { age: 25, name: "Rachel" }; // Doll will try to match property names when assigning one List to another.
-
-In the code above, the list `john`, `peter` and `rachel` will be copies of the list `Person`. You can have multiple copies of the same list. Each of them will have the same properties of the list but with its own values.
+    list: int[10] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+    list: int[10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    list: int[10]; // The value of the list is undefined.
+    list: [10]; // The type will be defined by the first assignment to the list.
+    list: [10] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+    list: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
 
 ### Function
 
