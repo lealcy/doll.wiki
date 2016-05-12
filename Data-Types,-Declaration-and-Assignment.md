@@ -56,28 +56,33 @@ In the code above, the record `john`, `peter` and `rachel` will be copies of the
 
 A list holds a series of values of the same type in a contiguous portion of the memory. It is defined by a fixed dimension. The syntax to declare a list is as follow:
 
-    list: type[dimension] value;
+    name: [dimension] type value, value, value, value, ...;
+
+Or:
+
+    name: type value, value, value, ...;
+
+In the second case, the size of the list will be inferred bay the number of elements.
 
 Both type and value are optional, but the `dimension` is mandatory. So, if you want to declare a list to hold ten integer, you can do it in various ways:
 
-    list: int[10] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-    list: int[10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
-    list: int[10]; // The value of the list will be zero.
-    list: [10]; // The type will be defined by the first assignment to the list.
-    list: [10] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
-    list: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    name: int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    name: [10] int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    name: [10] int; // The value of the list will be zero.
+    name: [10]; // The type will be defined by the first assignment to the list.
+    name: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
 
 To change a value in a list, you do:
 
-    list[index] = value;
+    name[index] = value;
 
 ### Vector
 
 A vector is a type of list where the dimension can be omitted, but there is no warranty that it will occupy a fixed position in the memory or it will be contiguous. You can declare a vector just as a list, but omitting the dimension:
 
-    vector: int[];
-    vector: [];
-    vector: [] 1; // A vector of name vector, and the first indexed value 1.
+    name: [] int;
+    name: [];
+    name: [] 1, 2, 3; // A vector with three first indexed values defined.
 
 A vector only grows and never reduce. If you request the value of a index never used before, a new index will be declared.
 
@@ -85,11 +90,11 @@ A vector only grows and never reduce. If you request the value of a index never 
 
 A dictionary is like a vector but using a different data type than int as it index. To declare a dictionary, just pass the index type inside the brackets:
 
-    dictionary: int[string];
+    name: [string] int;
 
 Usage:
 
-    ages: int[Person];
+    ages: [Person] int;
     ages[john] = john.age;
     ages[peter] = 25;
     ages[rachel] = ages[peter];
