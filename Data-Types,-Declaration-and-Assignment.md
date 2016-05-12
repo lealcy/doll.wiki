@@ -62,12 +62,13 @@ Or:
 
     name: type value, value, value, ...;
 
-In the second case, the size of the list will be inferred bay the number of elements.
+In the second case, the size of the list will be inferred bay the number of elements. The type can be omitted too.
 
-Both type and value are optional, but the `dimension` is mandatory. So, if you want to declare a list to hold ten integer, you can do it in various ways:
+Both type and value are optional. So, if you want to declare a list to hold ten integer, you can do it in various ways:
 
+    name: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; // Type and dimension are inferred.
     name: int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
-    name: [10] int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    name: [10] int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; // That's the most complete way.
     name: [10] int; // The value of the list will be zero.
     name: [10]; // The type will be defined by the first assignment to the list.
     name: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
