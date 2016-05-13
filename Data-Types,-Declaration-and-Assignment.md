@@ -6,13 +6,14 @@ Doll supports other languages common data types, like `int` and `bool`. Beside t
 
 All declarations in Doll are made using the syntax below:
 
-    name: type value;
+    identifier: type expression;
 
-The `type` or `value` are optional. When a type is omitted, Doll will use the value of the first assigned value it receives. So, if you do `age: 32;`, `age` will become of type `int`. If the `value` is omitted, the variable will be initialized with the default value for that data type.
+The `type` or `expression` are optional. When a type is omitted, Doll will use the value of the first assigned expression it receives. So, if you do `age: 32;`, `age` will become of type `int`. If the `expression` is omitted, the variable will be initialized with the default value for that data type.
 
-After declarations, you can assign value to the variable using the syntax `name = value`, as below:
+After declarations, you can assign value to the variable using any of the syntaxes below:
 
-    name = value;
+    identifier = expression;
+    identifier(expression);
 
 ## Doll Data Types
 
@@ -20,7 +21,7 @@ After declarations, you can assign value to the variable using the syntax `name 
 
 A **record** resembles the `struct` used in C/C++, which means it is a record of different data that behave as an unit. In Doll, record is represented by one or more declarations and/or assignments surrounded by the braces `{` and `}`. A record can be used as a data type. In this case, all assignments will become the default values for the record. Every data inside a record is called a **property** of that record.
 
-To access a property of a record, you use the name of the collection followed by a period (`.`) followed by the name of the property (`record.property`).
+To access a property of a record, you use the identifier of the collection followed by a period (`.`) followed by the name of the property (`record.property`).
 
 ***Record as a Value***
 
@@ -43,12 +44,12 @@ In the example above, a record named `john` is created with two properties, `nam
     };
 
     // Declaring a record of type Person:
-    john: new Person;
+    john: Person new;
     john.name = "John";
 
     // Alternative ways to declare a new record value:
-    peter: new Person "Peter"; // This is possible because in the memory, "Peter" is the same as { "Peter" }
-    rachel: new Person { age: 25, name: "Rachel" }; // Doll will try to match property names when assigning one Record to another.
+    peter: Person new "Peter"; // This is possible because in the memory, "Peter" is the same as { "Peter" }
+    rachel: Person new { age: 25, name: "Rachel" }; // Doll will try to match property names when assigning one Record to another.
 
 In the code above, the record `john`, `peter` and `rachel` will be copies of the record `Person`. You can have multiple copies of the same record. Each of them will have the same properties of the record but with its own values.
 
@@ -56,34 +57,32 @@ In the code above, the record `john`, `peter` and `rachel` will be copies of the
 
 A list holds a series of values of the same type in a contiguous portion of the memory. It is defined by a fixed dimension. The syntax to declare a list is as follow:
 
-    name: [dimension] type value, value, value, value, ...;
+    identifier: [dimension] type expression, expression, expression, expression, ...;
+    identifier: type expression, expression, expression, ...;
 
-Or:
+In the second case, the size of the list will be inferred by the number of elements. The type can be omitted too.
 
-    name: type value, value, value, ...;
+Both type and expression are optional. So, if you want to declare a list to hold ten integer, you can do it in various ways:
 
-In the second case, the size of the list will be inferred bay the number of elements. The type can be omitted too.
-
-Both type and value are optional. So, if you want to declare a list to hold ten integer, you can do it in various ways:
-
-    name: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; // Type and dimension are inferred.
-    name: int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
-    name: [10] int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; // That's the most complete way.
-    name: [10] int; // The value of the list will be zero.
-    name: [10]; // The type will be defined by the first assignment to the list.
-    name: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    identifier: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; // Type and dimension are inferred.
+    identifier: int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
+    identifier: [10] int 1, 2, 3, 4, 5, 6, 7, 8, 9, 10; // That's the most complete way.
+    identifier: [10] int; // The value of the list will be zero.
+    identifier: [10]; // The type will be defined by the first assignment to the list.
+    identifier: [10] 1, 2, 3, 4, 5, 6, 7, 8, 9, 10;
 
 To change a value in a list, you do:
 
-    name[index] = value;
+    identifier[index] = expression;
+    identifier[index] = expression;
 
 ### Vector
 
 A vector is a type of list where the dimension can be omitted, but there is no warranty that it will occupy a fixed position in the memory or it will be contiguous. You can declare a vector just as a list, but omitting the dimension:
 
-    name: [] int;
-    name: [];
-    name: [] 1, 2, 3; // A vector with three first indexed values defined.
+    identifier: [] int;
+    identifier: [];
+    identifier: [] 1, 2, 3; // A vector with three first indexed values defined.
 
 A vector only grows and never reduce. If you request the value of a index never used before, a new index will be declared.
 
@@ -91,7 +90,7 @@ A vector only grows and never reduce. If you request the value of a index never 
 
 A dictionary is like a vector but using a different data type than int as it index. To declare a dictionary, just pass the index type inside the brackets:
 
-    name: [string] int;
+    identifier: [string] int;
 
 Usage:
 
@@ -106,7 +105,7 @@ Functions works almost as a Data Type, with the exception that it cannot be a pr
 
 The syntax to create a function in Doll is as follow:
 
-    name := (arguments) -> return_type statement;
+    identifier := (arguments) -> return_type statement;
 
 `arguments` and the `return_type` are optional.
 
