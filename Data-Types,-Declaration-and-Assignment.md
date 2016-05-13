@@ -105,13 +105,13 @@ Type and arguments can be omitted. The type of a function is the return type of 
 
 Consider the example:
 
-    power2: (n: int) int return n * n;
+    power2: (n int) int return n * n;
 
 power2 is a function that receives an argument (n), and returns an int, which is n multiplied by itself.
 
 As function are equivalent to data type, they can be passed as arguments to other functions. The function above can be passed along as follow:
 
-    power4 : (n int, callback: (int) int) int return callback(n) * callback(n);
+    power4: (n int, callback (int) int) int return callback(n) * callback(n);
 
     // Calling power4() passing power2() as a callback:
     power4(2, power2);
@@ -132,11 +132,11 @@ Assessor functions are functions that can be tied to a data type to provide func
 
 If you want the power4(), do as follow:
 
-    x.power4(power2); // It's the same as you're calling power4(x, powe2);
+    x.power4(power2); // It's the same as you're calling power4(x, power2);
 
 The true power of a assessor function comes when you pass a structured data type to it, like a record. To the record Person, if you want a easy way to know if someone is above the legal age, you can do as this:
 
-    aboveLegalAge : (p: Person) bool return p.age >= 18;
+    aboveLegalAge: (p Person) bool return p.age >= 18;
 
 Then:
 
@@ -151,23 +151,22 @@ As you will see below, assessor functions can be use to create getters and sette
 
 Assessing function can be made generic as well. The assessing function above could be expressed as:
 
-    aboveLegalAge := (t) bool return t.age >= 18;
+    aboveLegalAge: (t) bool return t.age >= 18;
 
 And it will work everywhere it applies (records that have an `age` property).
 
 ### Assessor as Getters and Setters
 
-You can use assessing functions to protect properties of a class. To do so, just create a assessing function with the same name of the class property you want to protect. The assessing function will work like a getter/setter function for that property.
+You can use assessors to protect properties of a record. To do so, just create am assessor with the same name of the record property you want to protect. The assessor will work like a getter/setter function for that property.
 
-    age:= (p: Person, value: int) p.age = value if value;
+    age: (p Person, value int) if value > 0 then p.age = value; // a setter assessor doesn't need a return type
     john.age = -10; // Will not change the `age` property on `john`.
 
-This overwrite of properties will not work inside assessing functions for that class. The properties will be naked to it. If you want to access the the getter/setter of a property inside this assessing function you need to use the normal function syntax:
+This overwrite of properties will not work inside assessor functions for that record. The properties will be naked to it. If you want to access the the getter/setter of a property inside this assessor you need to use the normal function syntax:
 
-    name := (p: Person) p.name;
-    age := (p: Person, value) if p.name != "Benjamin Burton" { p.age = value if value; else: p.age = value; };
+    name: (p Person) string return "NO NAME"; // A getter assessor doesn't need to receive a value.
+    age: (p Person, value) if p.name != "Benjamin Burton" && p.age > 0 then p.age = value else p.age = -value;
 
-The `p.name` inside the `age` assessing function will be the true property of `Person`instead of the `name` assessing function, because assessing function always see the naked values of a class. To force the `age` assessing function to use the assessing form of the `name`, the function should be rewrite as follow:
+The `p.name` inside the `age` assessor will be the true property of `Person` instead of the `name` assessor function, because assessor function always see the naked values of the register it receives as first argument. To force the `age` assessor to use the assessor form of the `name`, the function should be rewritten as follow:
 
-    age := (p: Person, value) if name(p) != "Benjamin Burton" { p.age = value if value; else: p.age = value; };
-
+    age: (p Person, value) if name(p) != "Benjamin Burton" && p.age > 0 then p.age = value else p.age = -value;
