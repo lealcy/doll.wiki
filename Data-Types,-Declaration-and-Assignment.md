@@ -99,19 +99,19 @@ Usage:
 
 Function declaration is as follow:
 
-    identifier: (arguments) type statements;
+    identifier: type (arguments) statements;
 
 Type and arguments can be omitted. The type of a function is the return type of it. If the type is omitted the function will return nothing. If the arguments are empty, the function will receive nothing.
 
 Consider the example:
 
-    power2: (n int) int return n * n;
+    power2: type (n: int) return n * n;
 
 power2 is a function that receives an argument (n), and returns an int, which is n multiplied by itself.
 
 As function are equivalent to data type, they can be passed as arguments to other functions. The function above can be passed along as follow:
 
-    power4: (n int, callback (int) int) int return callback(n) * callback(n);
+    power4: int (n: int, callback: int (int)) return callback(n) * callback(n);
 
     // Calling power4() passing power2() as a callback:
     power4(2, power2);
@@ -127,7 +127,7 @@ The type to generic arguments will be inferred at compiler time.
 
 Assessor functions are functions that can be tied to a data type to provide functionality to it, much like methods in a class. Assessor function has a especial call syntax, allowing it to operate directly with the first argument it receives. Any function can be used as an assessor function. For example, the power2() function above can be invoked as follow:
 
-    x: 10 int;
+    x: int 10;
     x.power2(); // Will return x * x;
 
 If you want the power4(), do as follow:
@@ -136,7 +136,7 @@ If you want the power4(), do as follow:
 
 The true power of a assessor function comes when you pass a structured data type to it, like a record. To the record Person, if you want a easy way to know if someone is above the legal age, you can do as this:
 
-    aboveLegalAge: (p Person) bool return p.age >= 18;
+    aboveLegalAge: bool (p: Person) return p.age >= 18;
 
 Then:
 
@@ -151,7 +151,7 @@ As you will see below, assessor functions can be use to create getters and sette
 
 Assessing function can be made generic as well. The assessing function above could be expressed as:
 
-    aboveLegalAge: (t) bool return t.age >= 18;
+    aboveLegalAge: bool (t) return t.age >= 18;
 
 And it will work everywhere it applies (records that have an `age` property).
 
@@ -159,14 +159,14 @@ And it will work everywhere it applies (records that have an `age` property).
 
 You can use assessors to protect properties of a record. To do so, just create am assessor with the same name of the record property you want to protect. The assessor will work like a getter/setter function for that property.
 
-    age: (p Person, value int) if value > 0 then p.age = value; // a setter assessor doesn't need a return type
+    age: (p: Person, value: int) if value > 0 then p.age = value; // a setter assessor doesn't need a return type
     john.age = -10; // Will not change the `age` property on `john`.
 
 This overwrite of properties will not work inside assessor functions for that record. The properties will be naked to it. If you want to access the the getter/setter of a property inside this assessor you need to use the normal function syntax:
 
-    name: (p Person) string return "NO NAME"; // A getter assessor doesn't need to receive a value.
-    age: (p Person, value) if p.name != "Benjamin Burton" && p.age > 0 then p.age = value else p.age = -value;
+    name: string (p: Person) return "NO NAME"; // A getter assessor doesn't need to receive a value.
+    age: (p: Person, value) if p.name != "Benjamin Burton" && p.age > 0 then p.age = value else p.age = -value;
 
 The `p.name` inside the `age` assessor will be the true property of `Person` instead of the `name` assessor function, because assessor function always see the naked values of the register it receives as first argument. To force the `age` assessor to use the assessor form of the `name`, the function should be rewritten as follow:
 
-    age: (p Person, value) if name(p) != "Benjamin Burton" && p.age > 0 then p.age = value else p.age = -value;
+    age: (p: Person, value) if name(p) != "Benjamin Burton" && p.age > 0 then p.age = value else p.age = -value;
