@@ -20,7 +20,8 @@
         @":";
 
     AssignmentValue = 
-        ObjectDefinition 
+        DataType
+        | ObjectDefinition 
         | DimensionDefinition 
         | FunctionDefinition 
         | Expression;
@@ -53,7 +54,7 @@
             Value 
             | SubExpression
         );
-    
+
     ObjectionDefinitionBegin = 
         @"\{";
 
